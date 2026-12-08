@@ -23,18 +23,12 @@ dotnet add package Locan.Generator
 
 ## Two-minute example
 
-Declare the default culture and localization resources in the project file:
+Declare the default culture in the project file. Every `*.json` file under `Localization/` is picked up as a resource by convention:
 
 ```xml
 <PropertyGroup>
   <LocanDefaultCulture>en</LocanDefaultCulture>
 </PropertyGroup>
-
-<ItemGroup>
-  <LocanResource Include="Localization/**/*.json"
-                 GenerateMessages="true"
-                 CopyToOutput="true" />
-</ItemGroup>
 ```
 
 Declare the namespace for generated message classes:

@@ -137,7 +137,7 @@ jobs:
             --source "$GITHUB_WORKSPACE/artifacts/packages" \
             --source https://api.nuget.org/v3/index.json
           dotnet build "$smoke_directory" --configuration Release --no-restore
-          test ! -e "$smoke_directory/bin/Release/net10.0/Locan/localization-en.json"
+          test ! -e "$smoke_directory/bin/Release/net10.0/Locan/locan-package-smoke/localization-en.json"
 
       - name: Upload packages
         uses: actions/upload-artifact@v4

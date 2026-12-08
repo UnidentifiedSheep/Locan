@@ -1,4 +1,8 @@
 <Project>
+    <ItemGroup Condition="'$(EnableDefaultLocanResourceItems)' == 'true' and '@(LocanResource)' == ''">
+        <LocanResource Include="$(LocanDefaultResourceDirectory)/**/*.json" />
+    </ItemGroup>
+
     <ItemGroup>
         <LocanResource Update="@(LocanResource->WithMetadataValue('Link', ''))"
                        Condition="'$(LocanUseDefaultResourceLink)' == 'true'">
@@ -11,8 +15,9 @@
 
         <AdditionalFiles Include="@(LocanResource->WithMetadataValue('GenerateMessages', 'true'))" />
 
+        <!-- Content with CopyToOutputDirectory also flows to the output of every project referencing this one. -->
         <Content Include="@(LocanResource->WithMetadataValue('CopyToOutput', 'true'))">
-            <TargetPath>Locan/%(RecursiveDir)%(Filename)%(Extension)</TargetPath>
+            <TargetPath>Locan/$(LocanOutputSubdirectory)/%(RecursiveDir)%(Filename)%(Extension)</TargetPath>
             <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
             <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>

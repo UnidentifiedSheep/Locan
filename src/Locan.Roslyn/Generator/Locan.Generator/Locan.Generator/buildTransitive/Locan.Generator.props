@@ -2,6 +2,13 @@
     <PropertyGroup>
         <LocanDefaultCulture Condition="'$(LocanDefaultCulture)' == ''">en</LocanDefaultCulture>
         <LocanUseDefaultResourceLink Condition="'$(LocanUseDefaultResourceLink)' == ''">true</LocanUseDefaultResourceLink>
+
+        <!-- Include $(LocanDefaultResourceDirectory)/**/*.json automatically when the project declares no LocanResource items. -->
+        <EnableDefaultLocanResourceItems Condition="'$(EnableDefaultLocanResourceItems)' == ''">true</EnableDefaultLocanResourceItems>
+        <LocanDefaultResourceDirectory Condition="'$(LocanDefaultResourceDirectory)' == ''">Localization</LocanDefaultResourceDirectory>
+
+        <!-- Copied resources land in Locan/$(LocanOutputSubdirectory)/ so files from different projects never collide. -->
+        <LocanOutputSubdirectory Condition="'$(LocanOutputSubdirectory)' == ''">$(MSBuildProjectName)</LocanOutputSubdirectory>
     </PropertyGroup>
 
     <ItemDefinitionGroup>
